@@ -133,6 +133,7 @@ main(int argc, char* argv[])
         uint32_t dac_val = DAC->DOR1;
 
         float voltage = (adc_val * 3.3f) / 4095.0f;
+        float resistance = (voltage * 5000.0f) / 3.3f;
 
         uint32_t count = measuredCount;
 
@@ -146,8 +147,10 @@ main(int argc, char* argv[])
 				"\nFrequency: %f Hz, Period: %f us",
 				freq, period_us);
         }
-        trace_printf("\nADC: %u, Voltage: %f V", adc_val, voltage);
+        trace_printf("\nADC: %u", adc_val);
         trace_printf("\nDAC: %u", dac_val);
+        trace_printf("\nVoltage: %.2f V", voltage);
+        trace_printf("\nResistance: %.2f ohms", resistance);
 
         for(volatile uint32_t i = 0; i < 1000000; i++);
     }
